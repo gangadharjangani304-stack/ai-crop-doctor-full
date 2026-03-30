@@ -37,7 +37,7 @@ app.post('/api/diagnose', upload.single('cropImage'), async (req, res) => {
         const formData = new FormData();
         formData.append('file', req.file.buffer, req.file.originalname);
 
-        const aiResponse = await axios.post('http://localhost:8000/predict', formData, {
+        const aiResponse = await axios.post('https://ai-crop-doctor-full.onrender.com/predict', formData, {
             headers: formData.getHeaders(),
         });
 
